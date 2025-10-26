@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>📚 Library Management System</h1>
+    <nav>
+      <a href="#" id="homeLink" class="active">Home</a>
+      <a href="#" id="booksLink">Books</a>
+      <a href="#" id="addLink">Add Book</a>
+      <a href="#" id="aboutLink">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Home Section -->
+    <section id="homeSection">
+      <h2>Welcome to the Library Management System</h2>
+      <p style="text-align:center;">
+        Manage your library efficiently — add, view, and organize books easily using this simple web app.
+      </p>
+      <div class="nav-buttons">
+        <button class="btn" onclick="showSection('booksSection')">View Books</button>
+        <button class="btn" onclick="showSection('addSection')">Add Book</button>
+      </div>
+    </section>
+
+    <!-- Books Section -->
+    <section id="booksSection" class="hidden">
+      <h2>📖 Books List</h2>
+      <input type="text" id="searchBox" placeholder="🔍 Search by title or author" onkeyup="searchBook()" />
+      <table id="booksTable">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>ISBN</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="bookList"></tbody>
+      </table>
+    </section>
+
+    <!-- Add Book Section -->
+    <section id="addSection" class="hidden">
+      <h2>➕ Add New Book</h2>
+      <form id="addBookForm">
+        <label>Book Title:</label>
+        <input type="text" id="title" required />
+
+        <label>Author:</label>
+        <input type="text" id="author" required />
+
+        <label>ISBN:</label>
+        <input type="text" id="isbn" required />
+
+        <button type="submit" class="btn">Add Book</button>
+      </form>
+    </section>
+
+    <!-- About Section -->
+    <section id="aboutSection" class="hidden">
+      <h2>ℹ️ About This Project</h2>
+      <p style="text-align:center;">
+        This Library Management System is a single-page web application built using <b>HTML, CSS, and JavaScript</b>.
+        It allows users to manage their book collection efficiently — adding, deleting, and searching books locally.
+      </p>
+      <p style="text-align:center;">
+        All data is stored in your browser’s <b>localStorage</b>.
+      </p>
+    </section>
+  </main>
+
+  <footer>© 2025 Library Management System | Developed by Khushi Singh</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
